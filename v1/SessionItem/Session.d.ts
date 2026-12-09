@@ -147,6 +147,30 @@ declare interface Session {
     IsTierPriceMode: boolean;
 
     /**
+     * The customer's working language code (e.g. "en", "de"), or an empty string when no language is known.
+     *
+     * @example
+     * if (Session.LanguageCode == "de") {
+     *     debug("German storefront");
+     * }
+     */
+    LanguageCode: string;
+
+    /**
+     * Get a localized text resource in the customer's working language.
+     * Returns an empty string when the key is empty, the resource doesn't exist, or no language is known.
+     * @param key - The resource key, e.g. "ShoppingCart.Totals.Shipping"
+     * @returns The translated text, or an empty string
+     *
+     * @example
+     * var label = Session.getResource("ShoppingCart.Totals.Shipping");
+     * if (label) {
+     *     debug("Label: " + label);
+     * }
+     */
+    getResource(key: string): string;
+
+    /**
      * Serialize a value to an indented JSON string.
      * Returns "null" for null, and a JSON object with an `error` property if serialization fails.
      *

@@ -788,6 +788,30 @@ declare interface Item {
     getGlobalFileCsvContent(filename: string): string[][] | null;
 
     /**
+     * Get the header row of a CSV file from Global Data, without loading the rest of the file into the script.
+     * @param filename - Name of the CSV file in Global Data
+     * @returns The column names from the first row, an empty array if the file has no rows, or null if the file doesn't exist
+     *
+     * @example
+     * var headers = Item.getGlobalFileCsvHeaders("prices.csv");
+     * if (headers) {
+     *     console("Columns: " + headers.join(", "));
+     * }
+     */
+    getGlobalFileCsvHeaders(filename: string): string[] | null;
+
+    /**
+     * True when the platform has indexed CSV lookups enabled.
+     * Scripts can use it to choose between {@link Item.getRowsFromLookup} and scanning {@link Item.getGlobalFileCsvContent}.
+     *
+     * @example
+     * if (Item.UseIndexedCsvLookup) {
+     *     var rows = Item.getRowsFromLookup("prices.csv", ["Size"], [Item.getAttributeValue("Size")]);
+     * }
+     */
+    UseIndexedCsvLookup: boolean;
+
+    /**
      * Look up rows in a CSV file from Global Data by the values of one or more columns.
      * The file is indexed by the given columns on first use and the index is cached,
      * so repeated lookups in large price tables stay fast.
