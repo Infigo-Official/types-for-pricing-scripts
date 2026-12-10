@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "lib": ["ES5"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "moduleDetection": "force",
+    "strict": false,
+    "typeRoots": ["./node_modules/@infigo-official", "./node_modules/@types"],
+    "types": ["types-for-pricing-script"]
+  },
+  "include": ["./scripts/**/*.js", "../product/**/*.js", "../checkout/**/*.js"],
+  "exclude": ["node_modules"]
+}
