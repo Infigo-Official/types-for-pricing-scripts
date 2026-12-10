@@ -82,6 +82,11 @@ Strings, numbers and booleans that come from the platform (`Item.ScriptContext`,
 
 String methods such as `indexOf` and `toLowerCase` work on platform strings. To get a plain JavaScript value, convert it with `String(...)` or `Number(...)`.
 
+### Engine Compatibility and Examples
+
+- [Script engine compatibility](https://github.com/Infigo-Official/types-for-pricing-scripts/blob/main/COMPATIBILITY.md): what ES5 means for your scripts, ES5 replacements for newer syntax, wrapped platform values, and what a script cannot do.
+- [Example scripts](https://github.com/Infigo-Official/types-for-pricing-scripts/tree/main/examples): complete, working scripts with their storefront setup and expected prices, from quantity breaks and CSV rate cards to checkout, shipping and discount rules.
+
 ## Scripting Principles
 
 ### Object Access and Data Flow

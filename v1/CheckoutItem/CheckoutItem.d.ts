@@ -12,6 +12,23 @@
  */
 
 /**
+ * A .NET array handed to the script as it is. It is not a JavaScript array:
+ * the size is `Length` (capital L), `length` is `undefined`, and array methods
+ * such as `forEach`, `map`, `filter` and `indexOf` are not available.
+ * Read it with an index loop.
+ *
+ * @example
+ * for (var i = 0; i < CheckoutItem.Items.Length; i++) {
+ *     var item = CheckoutItem.Items[i];
+ * }
+ */
+declare interface ClrArray<T> {
+    /** Number of elements. */
+    readonly Length: number;
+    readonly [index: number]: T;
+}
+
+/**
  * Represents customer information during checkout.
  * Provides access to customer details that are relevant during the checkout process
  * including personal information, roles, and organizational details.
@@ -221,20 +238,24 @@ declare interface CheckoutAddress {
  */
 declare interface CheckoutItem {
     /**
-     * Array of all items being checked out.
+     * All items being checked out.
      * Contains complete item information for all products in the checkout process.
-     * 
+     *
+     * This is a .NET array, not a JavaScript array: read its size from `Length`
+     * (capital L). `Items.length` is `undefined`, so a loop on it never runs.
+     * Array methods such as `forEach`, `map` and `filter` are not available; use an index loop.
+     *
      * @example
-     * console("Checkout contains " + CheckoutItem.Items.length + " items");
+     * console("Checkout contains " + CheckoutItem.Items.Length + " items");
      * var checkoutTotal = 0;
-     * for (var i = 0; i < CheckoutItem.Items.length; i++) {
+     * for (var i = 0; i < CheckoutItem.Items.Length; i++) {
      *     var item = CheckoutItem.Items[i];
      *     checkoutTotal += item.Price * item.Quantity;
      *     console("Item " + (i + 1) + ": " + item.ProductName + " - $" + item.Price);
      * }
      * console("Checkout subtotal: $" + checkoutTotal);
      */
-    Items: Item[];
+    Items: ClrArray<Item>;
 
     /**
      * Customer information for the checkout.
@@ -343,7 +364,7 @@ declare interface CheckoutItem {
  * }
  * 
  * // Multi-item checkout discounts
- * if (CheckoutItem.Items.length >= 3) {
+ * if (CheckoutItem.Items.Length >= 3) {
  *     console("Multi-item checkout - apply bundle discount");
  * }
  * 

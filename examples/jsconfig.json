@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "lib": ["ES5"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "moduleDetection": "force",
+    "strict": false,
+    "types": []
+  },
+  "files": ["../v1/index.d.ts"],
+  "include": ["workshop/**/*.js"],
+  "exclude": ["workshop/08-megascript-close/**", "workshop/kit/**"]
+}

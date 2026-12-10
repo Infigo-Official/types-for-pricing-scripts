@@ -1,0 +1,5 @@
+{
+  "extends": "./kit/jsconfig.json",
+  "include": ["./**/*.js"],
+  "exclude": ["kit/node_modules", "08-megascript-close/**"]
+}
