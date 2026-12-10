@@ -1,0 +1,10 @@
+{
+    "filePath": "banner-ratecard.csv",
+    "priceColumnName": "PricePerUnit",
+    "setupCostColumnName": "Setup",
+    "quantityColumnName": "MinQty",
+    "useTierPrice": true,
+    "skuColumnName": null,
+    "defaultPrice": 0,
+    "debugMode": true
+}
