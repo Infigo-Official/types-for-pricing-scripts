@@ -61,6 +61,8 @@ Create `tsconfig.json` in your project:
 
 Values that come from the platform (strings, numbers, booleans, CSV cells, role names) are wrapped objects in the script engine, so `===` and `array.indexOf` never match them. Compare with `==`, use `HelperMethods.Contains(array, value)` for membership, or convert with `String(...)` / `Number(...)` first.
 
+The full list of what the engine supports, with ES5 replacements for newer syntax, is in [COMPATIBILITY.md](COMPATIBILITY.md). Complete, working scripts are in [examples/](examples).
+
 ### 2. Write Your First Pricing Script
 
 Create `src/pricing-script.js`:

@@ -1,0 +1,13 @@
+{
+  "name": "pricing-scripts-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type-check Infigo pricing scripts in VS Code before pasting them into admin.",
+  "scripts": {
+    "check": "tsc -p jsconfig.json"
+  },
+  "devDependencies": {
+    "@infigo-official/types-for-pricing-script": "^1.0.9",
+    "typescript": "^5.9.3"
+  }
+}
